@@ -34,10 +34,26 @@
     }).catch(() => paperSound.play().catch(() => {}));
   }
   // Fragment is local to the browser: no list of invitees, query logging or referrer leakage.
-  const params = new URLSearchParams(location.hash.slice(1));
-  const name = (params.get('para') || config.defaultGuest).replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 90) || '';
-  document.querySelectorAll('[data-name]').forEach(el => el.textContent = name || 'ti');
-  if (!name) document.querySelector('.letter-greeting').textContent = 'Hola:';
+  function personalize() {
+    const fragment = location.hash.slice(1);
+    let guest;
+    if (fragment.startsWith('para=')) {
+      guest = new URLSearchParams(fragment).get('para');
+    } else {
+      try { guest = decodeURIComponent(fragment); }
+      catch { guest = fragment; } // A malformed percent escape must not break playback.
+    }
+    const name = (guest || config.defaultGuest || '').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 90);
+    document.querySelectorAll('[data-name]').forEach(el => el.textContent = name || 'ti');
+    const greeting = document.querySelector('.letter-greeting');
+    if (name) {
+      const recipient = document.createElement('span');
+      recipient.dataset.name = ''; recipient.textContent = name;
+      greeting.replaceChildren('Hola, ', recipient, ',');
+    } else greeting.textContent = 'Hola:';
+  }
+  personalize();
+  window.addEventListener('hashchange', personalize);
   for (const key of ['date', 'time', 'venue', 'address']) {
     $(key).textContent = config.event[key] || ({address:'Dirección por confirmar',time:'Hora por confirmar',venue:'Lugar por confirmar'}[key] || '');
   }
