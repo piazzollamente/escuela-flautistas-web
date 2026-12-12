@@ -8,7 +8,7 @@
   let filmVisible = false, openingTimer;
   const paperUrl = new URL('assets/paper-natural-v2.wav', document.baseURI).href;
   const paperSound = new Audio(paperUrl);
-  paperSound.preload = 'auto'; paperSound.volume = .85;
+  paperSound.preload = 'auto'; paperSound.volume = 1;
   // Web Audio keeps the paper effect independent of the video's media session.
   const AudioEngine = window.AudioContext || window.webkitAudioContext;
   const paperContext = AudioEngine ? new AudioEngine() : null;
@@ -28,7 +28,7 @@
       if (!buffer) { paperSound.play().catch(() => {}); return; }
       paperSource = paperContext.createBufferSource();
       paperSource.buffer = buffer;
-      const gain = paperContext.createGain(); gain.gain.value = .85;
+      const gain = paperContext.createGain(); gain.gain.value = 1.2;
       paperSource.connect(gain); gain.connect(paperContext.destination);
       paperSource.start();
     }).catch(() => paperSound.play().catch(() => {}));
