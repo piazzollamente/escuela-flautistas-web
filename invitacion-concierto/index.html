@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Una carta para ti · Escuela de Flautistas</title>
+  <meta name="description" content="Hay un concierto esperando por ti. Una invitación de Escuela de Flautistas.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:url" content="https://escueladeflautistas.cl/invitacion-concierto/">
+  <meta property="og:image" content="https://escueladeflautistas.cl/assets/logo%202%20de%20agosto.png">
+  <meta property="og:title" content="Hay un concierto esperando por ti">
+  <meta property="og:description" content="Una carta especial de Escuela de Flautistas. Ábrela y descubre lo que preparamos para ti.">
+  <meta property="og:type" content="website"><meta name="theme-color" content="#2A2218">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="config.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+  <main id="experience" class="experience">
+    <header class="masthead"><span>ESCUELA DE FLAUTISTAS</span></header>
+    <div class="invitation-layout">
+      <section class="film-column" aria-label="Interpretación del ensamble">
+        <div class="film-space" id="film-space">
+          <div class="player" id="player">
+            <video id="film" playsinline preload="metadata" aria-label="Ensamble de Escuela de Flautistas"></video>
+            <div class="media-placeholder" id="media-placeholder"><span class="small-label">EL ENSAMBLE</span><span class="placeholder-mark" aria-hidden="true">♪</span><p>La música nos reúne.</p><span id="media-message">La interpretación estará aquí muy pronto.</span></div>
+            <div class="media-controls" id="media-controls" hidden><button id="pause" aria-label="Pausar video">Pausar</button><button id="mute" aria-label="Silenciar video" aria-pressed="false">Silenciar</button></div>
+            <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+          </div>
+        </div>
+      </section>
+      <article class="invitation" id="invitation" inert>
+        <h1 class="letter-greeting">Hola, <span data-name>Isabel</span>,</h1>
+        <p class="letter-body">Quiero invitarte cordialmente a cerrar mi año haciendo música con este lindo ensamble de flautas, donde nos dedicamos a hacer música latinoamericana en un ambiente sumamente acogedor y familiar.</p>
+        <p class="letter-body">¡Revisa los botones de abajo y encontrarás cómo adquirir tu entrada!</p>
+        <div class="letter-details"><p id="date"></p><p class="time" id="time"></p><p class="venue" id="venue"></p><p class="address" id="address"></p></div>
+        <p class="letter-signoff">Con cariño,<br><span>Escuela de Flautistas</span></p>
+        <a class="ticket" id="ticket" target="_blank" rel="noopener noreferrer">Comprar entradas <span aria-hidden="true">↗</span></a>
+        <div class="letter-actions">
+          <a class="small-action" href="assets/concierto-escuela-de-flautistas.ics" download="concierto-escuela-de-flautistas.ics" aria-label="Agendar el 22 de diciembre a las 17:30, apertura de puertas, con recordatorio a las 9 de la mañana">Agendar <span aria-hidden="true">＋</span></a>
+          <a class="small-action" id="location" target="_blank" rel="noopener noreferrer">Ubicación <span aria-hidden="true">↗</span></a>
+        </div>
+        <button class="replay" id="replay">↶ Volver a abrir la carta</button>
+      </article>
+    </div>
+    <div class="envelope-stage" id="curtain-stage">
+      <p class="envelope-brand">ESCUELA DE FLAUTISTAS</p>
+      <h2 class="envelope-headline">Te invito a mi concierto</h2>
+      <div class="envelope-scene">
+        <div class="envelope">
+          <div class="envelope-back" aria-hidden="true"></div>
+          <div class="envelope-letter" aria-hidden="true"><span>La música nos reúne.</span><i></i><i></i><i></i></div>
+          <div class="envelope-pocket" aria-hidden="true"></div>
+          <div class="envelope-flap" aria-hidden="true"></div>
+          <div class="envelope-address"><span class="envelope-to">PARA</span><p data-name>Isabel</p><span class="envelope-from">Con cariño, Escuela de Flautistas</span></div>
+          <button class="envelope-seal" id="open" aria-label="Abrir la carta"><span aria-hidden="true">↗</span><span>Abrir</span></button>
+        </div>
+      </div>
+      <p class="envelope-hint">Ábrela con sonido.</p>
+    </div>
+    <p role="status" class="status" id="status"></p>
+  </main>
+  <noscript><div class="noscript">Una invitación de Escuela de Flautistas. Martes 22 de diciembre de 2026. <a href="https://portaldisc.com/evento/escueladeflautistas">Consultar concierto y comprar entradas</a>. Activa JavaScript para abrir la experiencia personalizada.</div></noscript>
+</body>
+</html>

@@ -1,0 +1,15 @@
+Sound: Envelope Unfolding
+Source: https://soundza.com/sound/envelope-unfolding
+License: https://soundza.com/license
+Accessed: 2026-12-12
+
+Soundza permits use and modification within creative works, including apps,
+and serving the sounds as part of those works. No attribution is required.
+These audio assets are not offered as standalone production elements and are
+not covered by any separate license of this project. They may be used only as
+part of this invitation, including builds, forks and modifications, and may
+not be redistributed independently or used for AI/ML training.
+
+Integrated file: paper-natural.wav, derived from the publicly available MP3
+version. Edits: high/low pass filtering, attenuation, fades, mono conversion
+and silence padding to align with the 3.75-second opening sequence.
