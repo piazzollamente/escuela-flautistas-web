@@ -6,8 +6,33 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let started = false, revealed = false, frameId, lastMediaTime = 0, effectiveTime = 0;
   let filmVisible = false, openingTimer;
-  const paperSound = new Audio('assets/paper-natural.wav');
-  paperSound.preload = 'auto'; paperSound.volume = .35;
+  const paperUrl = new URL('assets/paper-natural-v2.wav', document.baseURI).href;
+  const paperSound = new Audio(paperUrl);
+  paperSound.preload = 'auto'; paperSound.volume = .85;
+  // Web Audio keeps the paper effect independent of the video's media session.
+  const AudioEngine = window.AudioContext || window.webkitAudioContext;
+  const paperContext = AudioEngine ? new AudioEngine() : null;
+  let paperSource;
+  const paperBuffer = paperContext
+    ? fetch(paperUrl).then(response => {
+      if (!response.ok) throw new Error('Paper audio unavailable');
+      return response.arrayBuffer();
+    }).then(data => paperContext.decodeAudioData(data)).catch(() => null)
+    : Promise.resolve(null);
+  function playPaper() {
+    if (!paperContext) { paperSound.play().catch(() => {}); return; }
+    // Resume synchronously from the explicit opening gesture (Safari/iOS).
+    const activation = paperContext.resume();
+    Promise.all([activation, paperBuffer]).then(([, buffer]) => {
+      if (!started) return;
+      if (!buffer) { paperSound.play().catch(() => {}); return; }
+      paperSource = paperContext.createBufferSource();
+      paperSource.buffer = buffer;
+      const gain = paperContext.createGain(); gain.gain.value = .85;
+      paperSource.connect(gain); gain.connect(paperContext.destination);
+      paperSource.start();
+    }).catch(() => paperSound.play().catch(() => {}));
+  }
   // Fragment is local to the browser: no list of invitees, query logging or referrer leakage.
   const params = new URLSearchParams(location.hash.slice(1));
   const name = (params.get('para') || config.defaultGuest).replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 90) || '';
@@ -65,7 +90,7 @@
     $('open').disabled = true; lastMediaTime = video.currentTime; effectiveTime = 0;
     // Unlock this same media element in the gesture. Hold it on its first frame
     // while the paper opens, then resume once the video is actually visible.
-    if (!reduced.matches) paperSound.play().catch(() => {});
+    playPaper();
     const playback = video.play();
     try {
       await playback;
@@ -102,6 +127,7 @@
   video.addEventListener('ended', () => { reveal(); status('Gracias por escuchar. Nos vemos en el concierto.'); });
   $('replay').addEventListener('click', () => {
     clearTimeout(openingTimer); paperSound.pause(); paperSound.currentTime = 0;
+    if (paperSource) { try { paperSource.stop(); } catch {} paperSource = null; }
     video.pause(); video.currentTime = 0;
     if (frameId && video.cancelVideoFrameCallback) video.cancelVideoFrameCallback(frameId);
     started = false; revealed = false; effectiveTime = 0; lastMediaTime = 0; filmVisible = false;
