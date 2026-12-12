@@ -49,7 +49,7 @@
     if (name) {
       const recipient = document.createElement('span');
       recipient.dataset.name = ''; recipient.textContent = name;
-      greeting.replaceChildren('Hola, ', recipient, ',');
+      greeting.replaceChildren('Hola, ', recipient, ':');
     } else greeting.textContent = 'Hola:';
   }
   personalize();
